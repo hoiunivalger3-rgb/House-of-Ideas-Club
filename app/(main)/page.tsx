@@ -9,7 +9,7 @@ const DynamicEventSection = dynamic(() => import("@/app/(main)/sections/actions/
 const DynamicWorkshopSection = dynamic(() => import("@/app/(main)/sections/actions/workshop"));
 const DynamicFormations = dynamic(() => import("@/app/(main)/sections/actions/formations"));
 const DynamicTestimonialSection = dynamic(() => import("@/app/(main)/sections/actions/testimonials"));
-const DynamicNewLetter = dynamic(() => import("@/components/NewsletterCard"));
+const DynamicNewLetter = dynamic(() => import("@/app/(main)/sections/renders/news-letter"));
 
 export default function Index() {
   return (
