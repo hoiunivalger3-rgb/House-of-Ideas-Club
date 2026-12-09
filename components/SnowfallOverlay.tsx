@@ -5,7 +5,7 @@ import Snowfall from "react-snowfall";
 export default function SnowfallOverlay() {
   return (
     <Snowfall
-      snowflakeCount={300}
+      snowflakeCount={200}
       style={{
         position: "fixed",
         width: "100vw",
