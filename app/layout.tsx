@@ -32,7 +32,7 @@ export default function RootLayout({
       <link rel="shortcut icon" href="/favicon.ico"/>
     </head>
     <body className="bg-background text-foreground">
-    <Analytics mode="production" />;
+    <Analytics mode="production" />
     <ThemeProvider
         attribute="class"
         defaultTheme="dark"
