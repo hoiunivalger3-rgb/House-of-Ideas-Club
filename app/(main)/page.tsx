@@ -1,6 +1,6 @@
-
 import React from "react";
 import dynamic from "next/dynamic";
+import SnowfallOverlay from "@/components/SnowfallOverlay";
 
 const DynamicHero = dynamic(() => import("@/app/(main)/sections/renders/hero"));
 const DynamicDepartament = dynamic(() => import("@/app/(main)/sections/renders/departament"));
@@ -10,20 +10,19 @@ const DynamicWorkshopSection = dynamic(() => import("@/app/(main)/sections/actio
 const DynamicFormations = dynamic(() => import("@/app/(main)/sections/actions/formations"));
 const DynamicTestimonialSection = dynamic(() => import("@/app/(main)/sections/actions/testimonials"));
 const DynamicNewLetter = dynamic(() => import("@/app/(main)/sections/renders/news-letter"));
+
 export default function Index() {
-
   return (
-
-      <div className="flex-1 flex w-full items-center  overflow-hidden flex-col gap-6 ">
-          <DynamicBackgroundBeams />
-          <DynamicHero/>
-          <DynamicEventSection/>
-          <DynamicWorkshopSection/>
-          <DynamicFormations/>
-          <DynamicDepartament/>
-          <DynamicNewLetter/>
-          <DynamicTestimonialSection/>
-      </div>
-
+    <div className="relative flex-1 flex w-full items-center overflow-hidden flex-col gap-6">
+      <SnowfallOverlay />
+      <DynamicBackgroundBeams />
+      <DynamicHero />
+      <DynamicEventSection />
+      <DynamicWorkshopSection />
+      <DynamicFormations />
+      <DynamicDepartament />
+      <DynamicNewLetter />
+      <DynamicTestimonialSection />
+    </div>
   );
 }
