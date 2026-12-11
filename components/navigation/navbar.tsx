@@ -18,8 +18,8 @@ interface Item {
 
 const links: Item[] = [
     { label: "Formations", href: "/#Formations" },
-    { label: "Events", href: "/#Events" },
-    { label: "Workshops", href: "/#Workshops" },
+    { label: "Events", href: "/Events" },
+    { label: "Workshops", href: "/Workshops" },
     { label: "Reviews", href: "/#Reviews" },
 
 ]
