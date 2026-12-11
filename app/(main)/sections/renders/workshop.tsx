@@ -81,6 +81,7 @@ export default function Workshop({data}: { data: Tables<'workshops'>[]}) {
         return (
 
             <div id='Workshops' className="relative flex w-full items-center mt-16 overflow-hidden flex-col gap-10">
+                
                 <AnimatedHeading sentence={["Latest", "Workshops"]} className='bg-[#f5f7f3] dark:bg-[#00070e]'/>
 
                 {data.length <= 0  ? (
