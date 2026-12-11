@@ -1,6 +1,5 @@
 import React from "react";
 import dynamic from "next/dynamic";
-import SnowfallOverlay from "@/components/SnowfallOverlay";
 
 const DynamicHero = dynamic(() => import("@/app/(main)/sections/renders/hero"));
 const DynamicDepartament = dynamic(() => import("@/app/(main)/sections/renders/departament"));
@@ -14,7 +13,6 @@ const DynamicNewLetter = dynamic(() => import("@/app/(main)/sections/renders/new
 export default function Index() {
   return (
     <div className="relative flex-1 flex w-full items-center overflow-hidden flex-col gap-6">
-      <SnowfallOverlay />
       <DynamicBackgroundBeams />
       <DynamicHero />
       <DynamicEventSection />
