@@ -8,6 +8,7 @@ import {Tables} from '@/utils/DatabaseTypes'
 import {useRouter} from "next/navigation";
 import React from "react";
 import {NoData} from "@/components/ui/not-data";
+import SnowfallOverlay from "@/components/SnowfallOverlay";
 
 
 
@@ -23,6 +24,7 @@ export default function Event({data}: {data: Tables<'events'>[]}) {
     return (
 
         <div id='Events' className=" relative w-full flex mt-6  large-phone:mt-[6rem] items-center  flex-col gap-2">
+            <SnowfallOverlay />
 
             <div className=" flex flex-row  items-center text-center justify-center">
                 <AnimatedHeading  sentence={["our","Events"]} className='bg-[#f4f5f3] dark:bg-[#000812]'/>
