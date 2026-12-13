@@ -35,6 +35,7 @@
     "react-hook-form": "^7.53.0",
     "react-snowfall": "^2.4.0",
     "sakura-rain": "^0.1.0",
+    "snowdust": "^0.1.0",
     "swr": "^2.2.5",
     "usehooks-ts": "^3.1.0"
   },

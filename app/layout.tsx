@@ -6,7 +6,7 @@ import Header from "@/app/sections/Header";
 import Footer from "@/app/sections/Footer";
 import React from "react";
 import {Analytics} from "@vercel/analytics/next";
-import SnowfallOverlay from "@/components/SnowfallOverlay";
+import SnowDust from "@/components/SnowDust";
 
 const defaultUrl = process.env.VERCEL_URL
   ? `https://${process.env.VERCEL_URL}`
@@ -56,7 +56,7 @@ export default function RootLayout({
         enableSystem
         disableTransitionOnChange
     >
-      <SnowfallOverlay />
+      <SnowDust />
       <LazyMotion features={domAnimation} strict>
         <Header/>
         <main className="min-h-[100dvh] overflow-x-hidden flex flex-col z-0 items-center">
