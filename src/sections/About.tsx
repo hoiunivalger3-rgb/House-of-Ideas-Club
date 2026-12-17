@@ -1,4 +1,4 @@
-import { motion, useScroll, useSpring } from "motion/react";
+import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { RevealText } from "../components/RevealText";
 import { cn } from "../lib/cn";
@@ -135,6 +135,7 @@ function HangingString({ container }: { container: React.RefObject<HTMLDivElemen
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: container, offset: ["start 0.8", "end 0.6"] });
   const draw = useSpring(scrollYProgress, { stiffness: 90, damping: 24, restDelta: 0.001 });
+  const pathLength = useTransform(draw, (value) => (reduce ? 1 : value));
 
   useEffect(() => {
     const el = container.current;
@@ -184,7 +185,7 @@ function HangingString({ container }: { container: React.RefObject<HTMLDivElemen
         stroke="rgb(236 231 243 / 0.42)"
         strokeWidth="1.5"
         strokeLinecap="round"
-        style={{ pathLength: reduce ? 1 : draw }}
+        style={{ pathLength }}
       />
     </svg>
   );

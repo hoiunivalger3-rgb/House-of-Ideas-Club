@@ -23,10 +23,11 @@
   --color-violet: #7f11e0;
   --color-violet-deep: #4a0a86;
   --color-lilac: #b58cff;
-  --color-paper: #f2eee6;
-  --color-paper-up: #e8e2d6;
-  --color-ink: #17121f;
-  --color-ink-mute: #5d5469;
+  /* the white page: a cool, clean off-white with white cards (was a warm beige) */
+  --color-paper: #f6f7fb;
+  --color-paper-up: #e9ecf5;
+  --color-ink: #141126;
+  --color-ink-mute: #565371;
   --color-mute: #a89fb8; /* captions on night, 7.6:1 */
   --color-bone: #ece7f3; /* body on night */
 
@@ -40,7 +41,8 @@
 :root {
   --line: rgb(236 231 243 / 0.13);
   --line-strong: rgb(236 231 243 / 0.28);
-  --line-ink: rgb(23 18 31 / 0.14);
+  --line-ink: rgb(20 17 38 / 0.11);
+  --shadow-card: 0 1px 0 rgb(20 17 38 / 0.04), 0 22px 44px -30px rgb(20 17 38 / 0.38);
   --title-shadow: 0 2px 4px rgb(4 2 8 / 0.5), 0 8px 28px rgb(4 2 8 / 0.45);
 
   /* type scale (VIC's signed scale, re-cut for Plus Jakarta) */
@@ -189,7 +191,8 @@
     align-items: center;
     gap: 14px;
     height: 56px;
-    padding: 0 22px;
+    padding: 0 26px;
+    border-radius: 999px;
     font-family: var(--font-display);
     font-size: 15px;
     font-weight: 600;
@@ -220,10 +223,36 @@
     color: var(--color-ink);
   }
   .btn svg {
-    transition: transform 0.5s var(--ease-out-expo);
+    transition: transform 0.5s var(--ease-out-expo), background-color 0.4s, color 0.4s;
   }
   .btn:hover svg {
-    transform: translateX(4px);
+    transform: translateX(3px);
+  }
+  /* the trailing arrow sits in its own white circle, like the reference buttons */
+  .btn:has(> svg:last-child:not(:first-child)) {
+    padding-right: 8px;
+  }
+  .btn > svg:last-child:not(:first-child) {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    padding: 11px;
+    border-radius: 999px;
+    background: var(--color-bone);
+    color: var(--color-ink);
+  }
+  .btn:hover > svg:last-child:not(:first-child),
+  .btn:focus-visible > svg:last-child:not(:first-child) {
+    background: var(--color-ink);
+    color: var(--color-bone);
+  }
+  .on-paper .btn > svg:last-child:not(:first-child) {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .on-paper .btn:hover > svg:last-child:not(:first-child) {
+    background: var(--color-paper);
+    color: var(--color-ink);
   }
   .btn-gold {
     background: var(--color-gold);
@@ -235,6 +264,9 @@
   .on-paper .btn {
     border-color: var(--line-ink);
     --fill: var(--color-ink);
+  }
+  .on-paper .btn:not(.btn-gold) {
+    background: #fff;
   }
   .on-paper .btn:hover {
     color: var(--color-paper);
@@ -259,6 +291,32 @@
     background: var(--color-violet);
     border-color: var(--color-violet);
     color: #fff;
+  }
+
+  /* ---------- the white page: rounded white cards; round icon buttons ---------- */
+  .on-paper .surface {
+    border: 1px solid var(--line-ink);
+    border-radius: 28px;
+    background: #fff;
+    box-shadow: var(--shadow-card);
+  }
+  .surface {
+    border: 1px solid var(--line);
+    border-radius: 28px;
+  }
+  .icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+  }
+  .icon-btn:hover,
+  .icon-btn:focus-visible {
+    background: var(--color-bone);
+    color: var(--color-ink);
   }
 
   /* ---------- the world: one canvas behind the page, grain and vignette over it ---------- */

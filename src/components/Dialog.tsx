@@ -39,7 +39,7 @@ export function Dialog({ open, onClose, title, children }: { open: boolean; onCl
       >
         <div className="sticky top-0 z-10 flex items-center justify-between border-b hairline bg-night-up/95 px-6 py-4 backdrop-blur">
           <p className="t-eyebrow text-mute">{title}</p>
-          <button onClick={onClose} className="grid size-10 place-items-center border hairline hover:bg-bone hover:text-ink" aria-label="Close dialog">
+          <button type="button" onClick={onClose} className="icon-btn" aria-label="Close dialog">
             <X size={18} />
           </button>
         </div>
