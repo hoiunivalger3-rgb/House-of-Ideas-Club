@@ -89,7 +89,7 @@ export function Departments({ still }: { still: boolean }) {
                       className={cn('chip bg-night/50 text-bone backdrop-blur-sm transition-[opacity,transform] duration-700 ease-[var(--ease-out-expo)]', on ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0')}
                       style={{ transitionDelay: on ? `${180 + k * 60}ms` : '0ms', borderColor: `color-mix(in srgb, ${d.accent} 45%, transparent)` }}
                     >
-                      <span className="size-1.5" style={{ background: d.accent }} aria-hidden="true" />
+                      <span className="size-1.5 rounded-full" style={{ background: d.accent }} aria-hidden="true" />
                       {s}
                     </li>
                   ))}

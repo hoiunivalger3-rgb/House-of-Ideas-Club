@@ -19,11 +19,11 @@ export function WorkshopTable({ items, light = true }: { items: Workshop[]; ligh
   const [register, setRegister] = useState<Workshop | null>(null)
   return (
     <>
-      <ol className={cn('border-t', light ? 'border-ink/15' : 'hairline')}>
+      <ol className="grid gap-3">
         {items.map((w, i) => {
           const isOpen = open === w.id
           return (
-            <li key={w.id} className={cn('border-b', light ? 'border-ink/15' : 'hairline')} data-reveal style={{ '--d': `${Math.min(i, 6) * 50}ms` } as CSSProperties}>
+            <li key={w.id} className={cn('surface px-5 transition-colors duration-300 md:px-8', isOpen && (light ? 'border-violet/40' : 'border-gold/40'))} data-reveal style={{ '--d': `${Math.min(i, 6) * 50}ms` } as CSSProperties}>
               <h3>
                 <button
                   type="button"
@@ -32,8 +32,8 @@ export function WorkshopTable({ items, light = true }: { items: Workshop[]; ligh
                   onClick={() => setOpen(isOpen ? null : w.id)}
                   data-badge={w.tutor?.name ? `with ${w.tutor.name}` : undefined}
                   className={cn(
-                    'group grid w-full cursor-pointer grid-cols-[56px_1fr_auto] items-center gap-4 py-5 text-left transition-[padding] duration-500 ease-[var(--ease-out-expo)] md:grid-cols-[90px_1.4fr_1fr_auto] md:gap-8 md:py-7',
-                    'hover:pl-3',
+                    'group grid w-full cursor-pointer grid-cols-[56px_1fr_auto] items-center gap-4 py-5 text-left md:grid-cols-[90px_1.4fr_1fr_auto] md:gap-8 md:py-7',
+                    'rounded-[28px] focus-visible:outline-offset-[-3px]',
                   )}
                 >
                   <span className={cn('t-mono', light ? 'text-ink-mute' : 'text-mute')}>{year(w.date)}</span>
@@ -44,7 +44,9 @@ export function WorkshopTable({ items, light = true }: { items: Workshop[]; ligh
                   </span>
                   <span className="flex items-center gap-2">
                     <span className={cn('chip max-sm:hidden', w.available ? 'chip-solid' : '')}>{w.available ? 'Open' : 'Free'}</span>
-                    <ChevronDown size={20} className={cn('transition-transform duration-500', isOpen && 'rotate-180')} aria-hidden="true" />
+                    <span className={cn('grid size-11 place-items-center rounded-full border transition-colors duration-300', light ? 'border-ink/15 group-hover:bg-ink group-hover:text-paper' : 'border-[var(--line-strong)] group-hover:bg-bone group-hover:text-ink', isOpen && (light ? 'bg-ink text-paper' : 'bg-bone text-ink'))}>
+                      <ChevronDown size={20} className={cn('transition-transform duration-500', isOpen && 'rotate-180')} aria-hidden="true" />
+                    </span>
                   </span>
                 </button>
               </h3>
@@ -93,7 +95,7 @@ export function WorkshopTable({ items, light = true }: { items: Workshop[]; ligh
 export function WorkshopsHall() {
   const { workshops } = useClubData()
   return (
-    <section id="workshops" data-act="workshops" data-cover aria-labelledby="ws-title" className="on-paper relative z-[3] bg-paper py-[16vh] text-ink">
+    <section id="workshops" data-act="workshops" data-cover aria-labelledby="ws-title" className="on-paper relative z-[3] rounded-[clamp(32px,5vw,72px)] bg-paper py-[14vh] text-ink shadow-[0_-30px_80px_-40px_rgb(127_17_224/0.35)]">
       <div className="shell">
         <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
           <div>
