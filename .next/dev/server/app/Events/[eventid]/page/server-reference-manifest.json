@@ -1,0 +1,20 @@
+{
+  "node": {
+    "6067c56423bb194c7da1b71d4931db282c58b31079": {
+      "workers": {
+        "app/Events/[eventid]/page": {
+          "moduleId": "[project]/.next-internal/server/app/Events/[eventid]/page/actions.js { ACTIONS_MODULE0 => \"[project]/components/fragmenets/forms/validateform-action.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false,
+          "exportedName": "addApplicant",
+          "filename": "components/fragmenets/forms/validateform-action.ts"
+        }
+      },
+      "layer": {
+        "app/Events/[eventid]/page": "action-browser"
+      },
+      "exportedName": "addApplicant",
+      "filename": "components/fragmenets/forms/validateform-action.ts"
+    }
+  },
+  "edge": {}
+}
