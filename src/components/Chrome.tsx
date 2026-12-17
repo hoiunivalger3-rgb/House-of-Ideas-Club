@@ -30,14 +30,14 @@ export function Chrome() {
     <>
       <div className="progress" aria-hidden="true" />
       <header className={cn('fixed top-0 right-0 left-0 z-[65] flex items-start justify-between p-[var(--edge)] pointer-events-none', onPaper && !open && 'text-ink')}>
-        <div className="pointer-events-auto flex h-[var(--bar)]">
+        <div className="pointer-events-auto flex h-[var(--bar)] gap-2">
           <button
             type="button"
             aria-expanded={open}
             aria-controls="site-menu"
             onClick={() => setOpen((o) => !o)}
             className={cn(
-              'group grid w-[var(--bar)] place-items-center border backdrop-blur-md transition-colors duration-500',
+              'group grid w-[var(--bar)] place-items-center rounded-full border backdrop-blur-md transition-colors duration-500',
               onPaper && !open ? 'border-ink/15 bg-paper/80' : 'border-[var(--line)] bg-night/60',
             )}
           >
@@ -47,7 +47,7 @@ export function Chrome() {
               <span className={cn('absolute left-0 h-px bg-current transition-all duration-500 ease-[var(--ease-out-expo)]', open ? 'top-1.5 w-5 -rotate-45' : 'top-3 w-3 group-hover:w-5')} />
             </span>
           </button>
-          <Link to="/" aria-label={`${CLUB.name}, home`} className="flex items-center gap-3 overflow-hidden bg-violet px-3 text-white transition-[padding] duration-700 ease-[var(--ease-out-expo)]">
+          <Link to="/" aria-label={`${CLUB.name}, home`} className="flex items-center gap-3 overflow-hidden rounded-full bg-violet px-3.5 text-white transition-[padding] duration-700 ease-[var(--ease-out-expo)]">
             <LogoMark className="h-9 w-auto [filter:drop-shadow(0_0_6px_rgb(0_0_0/0.35))_brightness(1.15)]" />
             <span
               className={cn(

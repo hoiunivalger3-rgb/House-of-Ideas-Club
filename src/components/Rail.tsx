@@ -54,7 +54,7 @@ export function Rail() {
           <i
             aria-hidden="true"
             className={cn(
-              'relative block size-[14px] border transition-all duration-500',
+              'relative block size-[14px] rounded-full border transition-all duration-500',
               i < now && 'border-gold bg-gold/30',
               i === now ? 'border-gold bg-gold shadow-[0_0_14px_rgb(255_213_36/0.7)]' : i > now && 'border-[var(--line-strong)] bg-night',
             )}
