@@ -30,7 +30,7 @@ export function Chrome() {
     <>
       <div className="progress" aria-hidden="true" />
       <header className={cn('fixed top-0 right-0 left-0 z-[65] flex items-start justify-between p-[var(--edge)] pointer-events-none', onPaper && !open && 'text-ink')}>
-        <div className="pointer-events-auto flex h-[var(--bar)] gap-2">
+        <div className="pointer-events-auto order-2 ml-auto flex h-[var(--bar)] gap-2">
           <button
             type="button"
             aria-expanded={open}
@@ -76,7 +76,7 @@ export function Chrome() {
         <a
           href="/#contact"
           className={cn(
-            'btn btn-gold pointer-events-auto !h-[var(--bar)] max-sm:!hidden',
+            'btn btn-gold pointer-events-auto order-1 !h-[var(--bar)] max-sm:!hidden',
             folded ? 'opacity-100' : 'translate-y-[-8px] opacity-0 [pointer-events:none]',
             'transition-[opacity,translate] duration-700',
           )}
