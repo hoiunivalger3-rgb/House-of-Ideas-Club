@@ -51,11 +51,18 @@ export function Chrome() {
             to="/"
             aria-label={`${CLUB.name}, home`}
             className={cn(
-              'flex items-center overflow-hidden rounded-full bg-violet px-3.5 text-white transition-[gap,padding] duration-700 ease-[var(--ease-out-expo)]',
-              folded && !open ? 'gap-0' : 'gap-3',
+              'flex items-center rounded-full text-white transition-[gap,padding,background-color] duration-700 ease-[var(--ease-out-expo)]',
+              folded && !open ? 'gap-0 bg-transparent px-1.5' : 'gap-3 overflow-hidden bg-violet px-3.5',
             )}
           >
-            <LogoMark className="h-9 w-auto [filter:drop-shadow(0_0_6px_rgb(0_0_0/0.35))_brightness(1.15)]" />
+            <LogoMark
+              className={cn(
+                'w-auto transition-[height,filter] duration-700 ease-[var(--ease-out-expo)]',
+                folded && !open
+                  ? 'h-11 [filter:drop-shadow(0_2px_8px_rgb(0_0_0/0.35))] md:h-12'
+                  : 'h-9 [filter:drop-shadow(0_0_6px_rgb(0_0_0/0.35))_brightness(1.15)]',
+              )}
+            />
             <span
               className={cn(
                 'grid min-w-0 font-display text-[19px] leading-none font-light tracking-[-0.02em] whitespace-nowrap uppercase transition-[grid-template-columns,opacity] duration-700 ease-[var(--ease-out-expo)]',
