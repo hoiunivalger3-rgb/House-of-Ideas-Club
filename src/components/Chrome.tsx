@@ -47,15 +47,22 @@ export function Chrome() {
               <span className={cn('absolute left-0 h-px bg-current transition-all duration-500 ease-[var(--ease-out-expo)]', open ? 'top-1.5 w-5 -rotate-45' : 'top-3 w-3 group-hover:w-5')} />
             </span>
           </button>
-          <Link to="/" aria-label={`${CLUB.name}, home`} className="flex items-center gap-3 overflow-hidden rounded-full bg-violet px-3.5 text-white transition-[padding] duration-700 ease-[var(--ease-out-expo)]">
+          <Link
+            to="/"
+            aria-label={`${CLUB.name}, home`}
+            className={cn(
+              'flex items-center overflow-hidden rounded-full bg-violet px-3.5 text-white transition-[gap,padding] duration-700 ease-[var(--ease-out-expo)]',
+              folded && !open ? 'gap-0' : 'gap-3',
+            )}
+          >
             <LogoMark className="h-9 w-auto [filter:drop-shadow(0_0_6px_rgb(0_0_0/0.35))_brightness(1.15)]" />
             <span
               className={cn(
-                'grid font-display text-[19px] leading-none font-light tracking-[-0.02em] whitespace-nowrap uppercase transition-[grid-template-columns,opacity] duration-700 ease-[var(--ease-out-expo)]',
+                'grid min-w-0 font-display text-[19px] leading-none font-light tracking-[-0.02em] whitespace-nowrap uppercase transition-[grid-template-columns,opacity] duration-700 ease-[var(--ease-out-expo)]',
                 folded && !open ? 'grid-cols-[0fr] opacity-0' : 'grid-cols-[1fr] opacity-100',
               )}
             >
-              <span className="overflow-hidden pr-1">House of Ideas</span>
+              <span className={cn('overflow-hidden transition-[padding] duration-700 ease-[var(--ease-out-expo)]', folded && !open ? 'pr-0' : 'pr-1')}>House of Ideas</span>
             </span>
           </Link>
         </div>
