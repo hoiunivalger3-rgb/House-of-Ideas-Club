@@ -223,7 +223,7 @@ const CSS = `
 @keyframes dc-in{from{opacity:0;transform:translateY(12px);filter:blur(5px)}}
 .dc-foot{position:absolute;bottom:calc(var(--dc-pad)*1.05);left:57%;transform:translateX(-50%);z-index:5;width:min(460px,46cqw);text-align:center;display:grid;justify-items:center;gap:14px}
 .dc-sum{margin:0;font-size:13.5px;line-height:1.5;color:var(--color-mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;pointer-events:none}
-.dc-cta{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;background:var(--color-gold);color:var(--color-ink);font:600 13px/1 var(--font-display);letter-spacing:.02em;text-transform:uppercase;text-decoration:none;transition:background .2s,transform .2s}
+.dc-cta{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;background:var(--color-gold);color:var(--color-ink);font:600 13px/1 var(--font-display);letter-spacing:.02em;text-transform:uppercase;text-decoration:none;transition:background .2s,transform .2s}
 .dc-cta:hover{background:#fff}
 .dc-cta:active{transform:scale(.97)}
 .dc-cta:focus-visible{outline:2px solid #fff;outline-offset:3px}
