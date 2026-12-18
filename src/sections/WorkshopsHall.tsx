@@ -23,7 +23,8 @@ export function WorkshopTable({ items, light = true }: { items: Workshop[]; ligh
         {items.map((w, i) => {
           const isOpen = open === w.id
           return (
-            <li key={w.id} className={cn('surface px-5 transition-colors duration-300 md:px-8', isOpen && (light ? 'border-violet/40' : 'border-gold/40'))} data-reveal style={{ '--d': `${Math.min(i, 6) * 50}ms` } as CSSProperties}>
+            <li key={w.id} data-reveal style={{ '--d': `${Math.min(i, 6) * 50}ms` } as CSSProperties}>
+              <div className={cn('surface px-5 transition-colors duration-300 md:px-8', isOpen && (light ? 'border-violet/40' : 'border-gold/40'))}>
               <h3>
                 <button
                   type="button"
@@ -80,6 +81,7 @@ export function WorkshopTable({ items, light = true }: { items: Workshop[]; ligh
                     </div>
                   </div>
                 </div>
+              </div>
               </div>
             </li>
           )
