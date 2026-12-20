@@ -650,3 +650,28 @@ html:not(.w-on) .gather {
 html.w-frozen .grain::before {
   animation-play-state: paused;
 }
+
+/* short-height laptops (e.g. 1366x768 or 125%-150% Windows DPI scale): keep hero clear of fixed header */
+@media (min-width: 1024px) and (max-height: 760px) {
+  :root {
+    --t-display: clamp(38px, min(7.2vw, 11.5svh), 96px);
+    --t-act: clamp(32px, min(5.2vw, 9.5svh), 72px);
+    --t-cut: clamp(36px, min(5.8vw, 11svh), 90px);
+    --t-mega: clamp(54px, min(11vw, 18svh), 180px);
+    --t-lead: clamp(16px, min(1.4vw, 2.5svh), 20px);
+    --bar: 56px;
+  }
+  .hero-copy {
+    padding-top: calc(var(--bar) + var(--edge) + 12px);
+  }
+  .hero-copy > .shell {
+    padding-bottom: clamp(28px, 6vh, 48px);
+  }
+  .hero-copy > .shell > p {
+    margin-bottom: clamp(10px, 2vh, 18px);
+  }
+  .hero-copy > .shell > div {
+    margin-top: clamp(14px, 3vh, 24px);
+    gap: clamp(14px, 2.8vh, 24px);
+  }
+}
