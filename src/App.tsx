@@ -166,6 +166,7 @@ export default function App() {
       )}
       <div className="fx vignette" aria-hidden="true" />
       <div className="fx grain" aria-hidden="true" />
+      <div className="fx glitter" aria-hidden="true" />
       <Routed tier={tier} />
       <CursorBadge />
     </BrowserRouter>

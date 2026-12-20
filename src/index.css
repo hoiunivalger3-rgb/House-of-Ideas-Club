@@ -353,19 +353,56 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   html.w-on .grain::before {
-    animation: grain 1s steps(1, end) infinite;
+    animation: grain 18s ease-in-out infinite alternate;
   }
   @keyframes grain {
-    0% { transform: translate(0, 0); }
-    10% { transform: translate(-63px, 41px); }
-    20% { transform: translate(52px, -97px); }
-    30% { transform: translate(-118px, -24px); }
-    40% { transform: translate(27px, 88px); }
-    50% { transform: translate(-41px, -131px); }
-    60% { transform: translate(103px, 14px); }
-    70% { transform: translate(-86px, 66px); }
-    80% { transform: translate(71px, -52px); }
-    90% { transform: translate(-12px, 119px); }
+    from { transform: translate3d(-18px, 12px, 0); }
+    to { transform: translate3d(18px, -12px, 0); }
+  }
+  .glitter {
+    overflow: hidden;
+    opacity: 0.52;
+    mix-blend-mode: screen;
+  }
+  .glitter::before,
+  .glitter::after {
+    content: '';
+    position: absolute;
+    inset: -3%;
+    background-repeat: no-repeat;
+    will-change: transform, opacity;
+  }
+  .glitter::before {
+    background:
+      radial-gradient(circle, var(--color-gold) 0 1px, transparent 1.6px) 12% 18% / 8px 8px no-repeat,
+      radial-gradient(circle, var(--color-lilac) 0 1px, transparent 1.7px) 28% 72% / 8px 8px no-repeat,
+      radial-gradient(circle, var(--color-bone) 0 1px, transparent 1.6px) 44% 34% / 8px 8px no-repeat,
+      radial-gradient(circle, var(--color-gold) 0 1.2px, transparent 1.8px) 63% 82% / 8px 8px no-repeat,
+      radial-gradient(circle, var(--color-lilac) 0 1px, transparent 1.7px) 79% 25% / 8px 8px no-repeat,
+      radial-gradient(circle, var(--color-bone) 0 1px, transparent 1.6px) 91% 59% / 8px 8px no-repeat;
+    animation: glitter-drift 26s ease-in-out infinite alternate, glitter-twinkle 5s ease-in-out infinite;
+  }
+  .glitter::after {
+    background:
+      radial-gradient(circle, var(--color-lilac) 0 1px, transparent 1.7px) 19% 88% / 8px 8px no-repeat,
+      radial-gradient(circle, var(--color-gold) 0 1px, transparent 1.6px) 37% 12% / 8px 8px no-repeat,
+      radial-gradient(circle, var(--color-bone) 0 1.2px, transparent 1.8px) 56% 57% / 8px 8px no-repeat,
+      radial-gradient(circle, var(--color-gold) 0 1px, transparent 1.6px) 73% 43% / 8px 8px no-repeat,
+      radial-gradient(circle, var(--color-lilac) 0 1px, transparent 1.7px) 86% 91% / 8px 8px no-repeat;
+    animation: glitter-drift 32s ease-in-out infinite alternate-reverse, glitter-twinkle 7s ease-in-out -2s infinite;
+  }
+  @keyframes glitter-drift {
+    from { transform: translate3d(-0.5%, 0.35%, 0); }
+    to { transform: translate3d(0.5%, -0.35%, 0); }
+  }
+  @keyframes glitter-twinkle {
+    0%, 100% { opacity: 0.48; }
+    50% { opacity: 1; }
+  }
+  .no-motion .glitter::before,
+  .no-motion .glitter::after,
+  .no-motion .grain::before {
+    animation: none;
   }
   .content {
     position: relative;
