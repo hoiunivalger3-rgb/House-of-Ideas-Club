@@ -39,6 +39,9 @@
 }
 
 :root {
+  --page-atmosphere:
+    radial-gradient(ellipse 62% 56% at 74% 27%, rgb(74 10 134 / 0.28) 0%, transparent 100%),
+    radial-gradient(ellipse 72% 46% at 9% 82%, rgb(127 17 224 / 0.12) 0%, transparent 100%);
   --line: rgb(236 231 243 / 0.13);
   --line-strong: rgb(236 231 243 / 0.28);
   --line-ink: rgb(20 17 38 / 0.11);
@@ -72,6 +75,8 @@
 @layer base {
   html {
     background: var(--color-night);
+    background-image: var(--page-atmosphere);
+    background-attachment: fixed;
     color: var(--color-bone);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -92,6 +97,8 @@
     line-height: 1.6;
     overflow-x: clip;
     background: var(--color-night);
+    background-image: var(--page-atmosphere);
+    background-attachment: fixed;
   }
   ::selection {
     background: var(--color-gold);
