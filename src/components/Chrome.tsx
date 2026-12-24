@@ -73,16 +73,27 @@ export function Chrome() {
             </span>
           </Link>
         </div>
-        <a
-          href="/#contact"
-          className={cn(
-            'btn btn-gold pointer-events-auto !h-[var(--bar)] max-sm:!hidden',
-            folded ? 'opacity-100' : 'translate-y-[-8px] opacity-0 [pointer-events:none]',
-            'transition-[opacity,translate] duration-700',
-          )}
-        >
-          Newsletter <ArrowDownRight size={18} />
-        </a>
+<a
+  href="/#contact"
+  aria-label="Newsletter"
+  className={cn(
+    'btn btn-gold btn-newsletter pointer-events-auto !h-[var(--bar)] max-sm:!hidden !justify-center opacity-100',
+    '[background-image:none] !shadow-none before:!hidden after:!hidden',
+    'transition-[width,padding,gap] duration-250 ease-out',
+    folded ? 'w-[var(--bar)] !gap-0 !px-0' : 'w-[clamp(12.5rem,18vw,14rem)] gap-3.5',
+  )}
+>
+  <span
+    aria-hidden="true"
+    className={cn(
+      'grid min-w-0 transition-[grid-template-columns,opacity] duration-200 ease-out',
+      folded ? 'grid-cols-[0fr] opacity-0' : 'grid-cols-[1fr] opacity-100',
+    )}
+  >
+    <span className="min-w-0 overflow-hidden whitespace-nowrap">Newsletter</span>
+  </span>
+  <ArrowDownRight size={18} className="shrink-0 !translate-x-0 !bg-transparent !text-ink" />
+</a>
       </header>
       <MenuPanel open={open} close={() => setOpen(false)} />
     </>
