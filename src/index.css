@@ -261,6 +261,9 @@
     --fill: var(--color-bone);
     box-shadow: 0 0 40px -8px rgb(255 213 36 / 0.55);
   }
+  .btn-newsletter {
+    --fill: var(--color-gold);
+  }
   .on-paper .btn {
     border-color: var(--line-ink);
     --fill: var(--color-ink);
