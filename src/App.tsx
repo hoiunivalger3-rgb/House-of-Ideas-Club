@@ -9,6 +9,8 @@ import EventsPage from './pages/EventsPage'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
 import WorkshopsPage from './pages/WorkshopsPage'
+import { built, opened, PLAYS } from './intro/gate'
+import { Intro } from './intro/Intro'
 import { PHONE, usePauseOffscreen } from './lib/phone'
 import { isReduced } from './lib/motion'
 import { refresh, scrollToTarget, startScroll } from './scroll/smooth'
@@ -115,16 +117,22 @@ export default function App() {
     const html = document.documentElement
     html.classList.toggle('w-on', tier > 0)
     html.classList.toggle('no-motion', isReduced())
-    if (tier === 0) html.classList.add('w-lit')
-    // the hero's copy waits for the logo to gather, at most a few seconds
-    const t = setTimeout(() => html.classList.add('w-lit'), tier === 0 ? 0 : 4200)
-    const raf = requestAnimationFrame(() =>
+    // the hero's copy waits for the logo to gather, at most a few seconds; after an intro, which has just built the
+    // logo, it rises as the house opens
+    let t = 0
+    const cancel = opened.on(() => (t = window.setTimeout(() => html.classList.add('w-lit'), tier === 0 || PLAYS ? 0 : 4200)))
+    // fetched while the intro starts, so mounting it later only has to compile
+    if (PLAYS && tier > 0 && !offscreen) void import('./world/World').catch(() => {})
+    let raf = 0
+    const cancelMount = built.on(() => (raf = requestAnimationFrame(() =>
       requestAnimationFrame(() => {
         if ((PHONE ? tier > 0 : tier === 1) && offscreen && !earlyWorker) earlyWorker = spawnWorld()
         setMount(true)
       }),
-    )
+    )))
     return () => {
+      cancel()
+      cancelMount()
       clearTimeout(t)
       cancelAnimationFrame(raf)
       // a worker spawned for a world that never mounted (the page dropped to the still tier) is let go
@@ -168,6 +176,7 @@ export default function App() {
       <div className="fx grain" aria-hidden="true" />
       <Routed tier={tier} />
       <CursorBadge />
+      <Intro />
     </BrowserRouter>
   )
 }
