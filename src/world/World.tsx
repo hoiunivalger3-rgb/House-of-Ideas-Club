@@ -248,7 +248,7 @@ function Field({ budget, onReady, onLit }: { budget: 1 | 2; onReady: () => void;
 
   useEffect(() => watchLoop(document, setFrameloop), [setFrameloop])
 
-  const k = useRef({ start: -1, age: 0, time: 0, frames: 0, mix: 0, flash: 0, camZ: CAM_Z, lean: 0, sway: new Vector2(), msway: new Vector2(), turn: 0, dim: 1, solid: 0, snap: null as string | null, ground: '', pulse: -1, layout: '', lit: false })
+  const k = useRef({ start: -1, held: 0, age: 0, time: 0, frames: 0, mix: 0, flash: 0, camZ: CAM_Z, lean: 0, sway: new Vector2(), msway: new Vector2(), turn: 0, dim: 1, solid: 0, snap: null as string | null, ground: '', pulse: -1, layout: '', lit: false })
   const tmp = useRef({
     par: new Vector2(),
     tgt: new Vector2(9, 9),
@@ -290,7 +290,8 @@ function Field({ budget, onReady, onLit }: { budget: 1 | 2; onReady: () => void;
 
     // arrival: once the model's sample is in (or failed past a second), the points stream in and gather
     K.age += Math.min(delta, 0.25)
-    if (K.start < 0 && (s.mesh || K.age > 1.2)) K.start = K.age
+    if (world.hold && !world.warm && (s.mesh || K.age > 1.2) && ++K.held > 3) world.warm = true
+    if (K.start < 0 && !world.hold && (s.mesh || K.age > 1.2)) K.start = K.age
     const since = K.start < 0 ? 0 : K.age - K.start
     const gather = Math.min(1, since / GATHER)
     const lit = Math.min(1, Math.max(0, (since - GATHER) / LIGHT))

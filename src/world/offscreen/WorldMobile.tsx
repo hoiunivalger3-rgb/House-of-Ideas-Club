@@ -46,6 +46,7 @@ function snapshot(): State {
     hero: world.hero,
     covered: world.covered,
     frozen: world.frozen,
+    hold: world.hold,
     hidden: document.visibilityState === 'hidden',
     pointer: { ...world.pointer },
     tap: world.tap,
@@ -64,6 +65,7 @@ function same(a: State, b: State) {
     a.hero === b.hero &&
     a.covered === b.covered &&
     a.frozen === b.frozen &&
+    a.hold === b.hold &&
     a.hidden === b.hidden &&
     a.pointer.x === b.pointer.x &&
     a.pointer.y === b.pointer.y &&
