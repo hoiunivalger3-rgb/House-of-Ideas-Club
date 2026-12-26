@@ -22,6 +22,7 @@ export const SOCIALS = [
 export const NAV = [
   { label: 'About', href: '/#about' },
   { label: 'Departments', href: '/#departments' },
+  { label: 'Team', href: '/team' },
   { label: 'Events', href: '/events' },
   { label: 'Workshops', href: '/workshops' },
   { label: 'Trainings', href: '/#formations' },
