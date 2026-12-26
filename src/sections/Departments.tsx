@@ -104,7 +104,7 @@ export function Departments({ still }: { still: boolean }) {
                 >
                   <Link
                     to={`/team?dept=${d.id}`}
-                    className="btn bg-night/60 text-bone backdrop-blur-sm"
+                    className="btn rounded-none bg-night/60 text-bone backdrop-blur-sm [&>svg:last-child]:rounded-none"
                     style={{ '--fill': d.accent, borderColor: `color-mix(in srgb, ${d.accent} 65%, transparent)` } as CSSProperties}
                   >
                     Meet the {d.short} team
@@ -181,7 +181,7 @@ function DepartmentsStill() {
                   </ul>
                   <Link
                     to={`/team?dept=${d.id}`}
-                    className="btn bg-night/60 text-bone"
+                    className="btn rounded-none bg-night/60 text-bone [&>svg:last-child]:rounded-none"
                     style={{ '--fill': d.accent, borderColor: `color-mix(in srgb, ${d.accent} 65%, transparent)` } as CSSProperties}
                   >
                     Meet the {d.short} team
