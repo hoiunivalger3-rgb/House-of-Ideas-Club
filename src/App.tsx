@@ -8,6 +8,7 @@ import EventPage from './pages/EventPage'
 import EventsPage from './pages/EventsPage'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
+import TeamPage from './pages/TeamPage'
 import WorkshopsPage from './pages/WorkshopsPage'
 import { built, opened, PLAYS } from './intro/gate'
 import { Intro } from './intro/Intro'
@@ -100,6 +101,7 @@ function Routed({ tier }: { tier: Tier }) {
           <Route path="/events" element={<EventsPage />} />
           <Route path="/events/:id" element={<EventPage />} />
           <Route path="/workshops" element={<WorkshopsPage />} />
+          <Route path="/team" element={<TeamPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

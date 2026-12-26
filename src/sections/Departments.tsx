@@ -1,5 +1,6 @@
-import { Code, Handshake, Megaphone, NotebookPen, PartyPopper, Users } from 'lucide-react'
+import { ArrowUpRight, Code, Handshake, Megaphone, NotebookPen, PartyPopper, Users } from 'lucide-react'
 import { useRef, useSyncExternalStore, type CSSProperties, type MouseEvent } from 'react'
+import { Link } from 'react-router'
 import { Peel } from '../components/Peel'
 import { DEPARTMENTS } from '../content/departments'
 import { cn } from '../lib/cn'
@@ -94,6 +95,16 @@ export function Departments({ still }: { still: boolean }) {
                     </li>
                   ))}
                 </ul>
+                <Link
+                  to={`/team?dept=${d.id}`}
+                  className={cn(
+                    'mt-7 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-bone transition-[color,opacity,transform] duration-500 hover:text-[var(--c)]',
+                    on ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0',
+                  )}
+                  style={{ transitionDelay: on ? `${180 + d.services.length * 60}ms` : '0ms' }}
+                >
+                  Meet the {d.short} team <ArrowUpRight size={14} style={{ color: d.accent }} />
+                </Link>
               </div>
             </article>
           )
@@ -154,13 +165,21 @@ function DepartmentsStill() {
                   <Icon size={36} strokeWidth={1.5} style={{ color: d.accent }} aria-hidden="true" />
                   {d.name}
                 </h3>
-                <ul className="flex flex-wrap gap-2">
-                  {d.services.map((s) => (
-                    <li key={s} className="chip">
-                      {s}
-                    </li>
-                  ))}
-                </ul>
+                <div className="space-y-3">
+                  <ul className="flex flex-wrap gap-2">
+                    {d.services.map((s) => (
+                      <li key={s} className="chip">
+                        {s}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    to={`/team?dept=${d.id}`}
+                    className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.06em] text-mute transition-colors hover:text-gold"
+                  >
+                    Meet the {d.short} team <ArrowUpRight size={13} style={{ color: d.accent }} />
+                  </Link>
+                </div>
               </li>
             )
           })}

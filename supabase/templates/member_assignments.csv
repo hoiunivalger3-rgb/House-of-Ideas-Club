@@ -1,0 +1,6 @@
+member_id,mandate_code,role_level,role_title,department_id,team_id,is_active,sort_order
+00000000-0000-0000-0000-000000000001,2026-2027,president,President,,,true,1
+00000000-0000-0000-0000-000000000002,2026-2027,vice_president,Vice President,,,true,2
+00000000-0000-0000-0000-000000000003,2026-2027,department_manager,IT Manager,information-technologies,,true,1
+00000000-0000-0000-0000-000000000004,2026-2027,team_leader,Development Lead,information-technologies,it-development,true,1
+00000000-0000-0000-0000-000000000005,2026-2027,member,Frontend Developer,information-technologies,it-development,true,2
