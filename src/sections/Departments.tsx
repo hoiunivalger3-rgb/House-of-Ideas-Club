@@ -70,7 +70,7 @@ export function Departments({ still }: { still: boolean }) {
               key={d.id}
               id={`dept-${d.id}`}
               aria-labelledby={`dn-${d.id}`}
-              className={cn('absolute inset-0 flex flex-col justify-end pb-[clamp(150px,22vh,220px)]', on ? 'on' : 'pointer-events-none')}
+              className={cn('absolute inset-0 flex flex-col justify-end pb-[clamp(96px,11vh,120px)]', on ? 'on' : 'pointer-events-none')}
               style={{ '--c': d.accent } as CSSProperties}
             >
               <div className={cn('shell transition-opacity duration-200', on ? 'opacity-100' : 'opacity-0')}>
@@ -95,16 +95,22 @@ export function Departments({ still }: { still: boolean }) {
                     </li>
                   ))}
                 </ul>
-                <Link
-                  to={`/team?dept=${d.id}`}
+                <div
                   className={cn(
-                    'mt-7 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-bone transition-[color,opacity,transform] duration-500 hover:text-[var(--c)]',
+                    'mt-6 transition-[opacity,transform] duration-700 ease-[var(--ease-out-expo)]',
                     on ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0',
                   )}
                   style={{ transitionDelay: on ? `${180 + d.services.length * 60}ms` : '0ms' }}
                 >
-                  Meet the {d.short} team <ArrowUpRight size={14} style={{ color: d.accent }} />
-                </Link>
+                  <Link
+                    to={`/team?dept=${d.id}`}
+                    className="btn bg-night/60 text-bone backdrop-blur-sm"
+                    style={{ '--fill': d.accent, borderColor: `color-mix(in srgb, ${d.accent} 65%, transparent)` } as CSSProperties}
+                  >
+                    Meet the {d.short} team
+                    <ArrowUpRight size={18} />
+                  </Link>
+                </div>
               </div>
             </article>
           )
@@ -165,7 +171,7 @@ function DepartmentsStill() {
                   <Icon size={36} strokeWidth={1.5} style={{ color: d.accent }} aria-hidden="true" />
                   {d.name}
                 </h3>
-                <div className="space-y-3">
+                <div className="space-y-4">
                   <ul className="flex flex-wrap gap-2">
                     {d.services.map((s) => (
                       <li key={s} className="chip">
@@ -175,9 +181,11 @@ function DepartmentsStill() {
                   </ul>
                   <Link
                     to={`/team?dept=${d.id}`}
-                    className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.06em] text-mute transition-colors hover:text-gold"
+                    className="btn bg-night/60 text-bone"
+                    style={{ '--fill': d.accent, borderColor: `color-mix(in srgb, ${d.accent} 65%, transparent)` } as CSSProperties}
                   >
-                    Meet the {d.short} team <ArrowUpRight size={13} style={{ color: d.accent }} />
+                    Meet the {d.short} team
+                    <ArrowUpRight size={18} />
                   </Link>
                 </div>
               </li>
