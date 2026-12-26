@@ -53,12 +53,12 @@ export type MemberAssignment = {
 export const FALLBACK_MANDATES: Mandate[] = [{ code: '2026-2027', label: '2026–2027', isCurrent: true, sortOrder: 1 }]
 
 export const FALLBACK_DEPARTMENTS: TeamDepartment[] = [
-  { id: 'secretariat', code: 'SC', name: 'Secretariat', accent: '#E4D8FF', description: null, sortOrder: 1 },
-  { id: 'human-resources', code: 'HR', name: 'Human Resources', accent: '#FFD524', description: null, sortOrder: 2 },
-  { id: 'external-relations', code: 'ER', name: 'External Relations', accent: '#FFB347', description: null, sortOrder: 3 },
-  { id: 'information-technologies', code: 'IT', name: 'Information Technologies', accent: '#B58CFF', description: null, sortOrder: 4 },
-  { id: 'marketing', code: 'MK', name: 'Marketing', accent: '#FF8A5B', description: null, sortOrder: 5 },
-  { id: 'internal-activities', code: 'IN', name: 'Internal Activities', accent: '#FF7AB6', description: null, sortOrder: 6 },
+  { id: 'secretariat', code: 'SC', name: 'Secretariat', accent: '#FF8C38', description: null, sortOrder: 1 },
+  { id: 'human-resources', code: 'HR', name: 'Human Resources', accent: '#B58CFF', description: null, sortOrder: 2 },
+  { id: 'external-relations', code: 'ER', name: 'External Relations', accent: '#FF5C6A', description: null, sortOrder: 3 },
+  { id: 'information-technologies', code: 'IT', name: 'Information Technologies', accent: '#4DA3FF', description: null, sortOrder: 4 },
+  { id: 'marketing', code: 'MK', name: 'Marketing', accent: '#3ECF8E', description: null, sortOrder: 5 },
+  { id: 'internal-activities', code: 'IN', name: 'Internal Activities', accent: '#FFD524', description: null, sortOrder: 6 },
 ]
 
 export const FALLBACK_TEAMS: ClubTeam[] = [

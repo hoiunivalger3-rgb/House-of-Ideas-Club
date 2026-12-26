@@ -70,7 +70,7 @@ export function Departments({ still }: { still: boolean }) {
               key={d.id}
               id={`dept-${d.id}`}
               aria-labelledby={`dn-${d.id}`}
-              className={cn('absolute inset-0 flex flex-col justify-end pb-[clamp(96px,11vh,120px)]', on ? 'on' : 'pointer-events-none')}
+              className={cn('absolute inset-0 flex flex-col justify-end pb-[clamp(108px,13vh,152px)]', on ? 'on' : 'pointer-events-none')}
               style={{ '--c': d.accent } as CSSProperties}
             >
               <div className={cn('shell transition-opacity duration-200', on ? 'opacity-100' : 'opacity-0')}>
@@ -97,7 +97,7 @@ export function Departments({ still }: { still: boolean }) {
                 </ul>
                 <div
                   className={cn(
-                    'mt-6 transition-[opacity,transform] duration-700 ease-[var(--ease-out-expo)]',
+                    'mt-10 transition-[opacity,transform] duration-700 ease-[var(--ease-out-expo)]',
                     on ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0',
                   )}
                   style={{ transitionDelay: on ? `${180 + d.services.length * 60}ms` : '0ms' }}
