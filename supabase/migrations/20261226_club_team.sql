@@ -137,12 +137,12 @@ on conflict (code) do update set
 
 -- Seed the 6 departments
 insert into public.departments (id, code, name, accent, sort_order) values
-  ('secretariat',              'SC', 'Secretariat',              '#FF8C38', 1),
-  ('human-resources',          'HR', 'Human Resources',          '#B58CFF', 2),
-  ('external-relations',       'ER', 'External Relations',       '#FF5C6A', 3),
-  ('information-technologies', 'IT', 'Information Technologies', '#4DA3FF', 4),
-  ('marketing',                'MK', 'Marketing',                '#3ECF8E', 5),
-  ('internal-activities',      'IN', 'Internal Activities',      '#FFD524', 6)
+  ('secretariat',              'SC', 'Secretariat',              '#E4D8FF', 1),
+  ('human-resources',          'HR', 'Human Resources',          '#FFD524', 2),
+  ('external-relations',       'ER', 'External Relations',       '#FFB347', 3),
+  ('information-technologies', 'IT', 'Information Technologies', '#B58CFF', 4),
+  ('marketing',                'MK', 'Marketing',                '#FF8A5B', 5),
+  ('internal-activities',      'IN', 'Internal Activities',      '#FF7AB6', 6)
 on conflict (id) do update set
   code = excluded.code,
   name = excluded.name,
