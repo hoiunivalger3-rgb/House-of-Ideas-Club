@@ -11,6 +11,7 @@ export type State = {
   hero: number
   covered: boolean
   frozen: boolean
+  hold: boolean
   hidden: boolean
   pointer: { x: number; y: number; on: boolean }
   tap: number

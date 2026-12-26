@@ -360,7 +360,7 @@ function frame(delta: number) {
   }
 
   K.age += Math.min(delta, 0.25)
-  if (K.start < 0 && (s.mesh || K.age > 1.2)) K.start = K.age
+  if (K.start < 0 && !S.hold && (s.mesh || K.age > 1.2)) K.start = K.age
   const since = K.start < 0 ? 0 : K.age - K.start
   const gather = Math.min(1, since / GATHER)
   const lit = Math.min(1, Math.max(0, (since - GATHER) / LIGHT))

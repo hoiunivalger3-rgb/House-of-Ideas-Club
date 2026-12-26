@@ -16,6 +16,10 @@ export const world = {
   covered: false,
   /** A page asked for a still background (the events page): the world holds its last frame. */
   frozen: false,
+  /** The intro is still over the page: the points wait to gather (src/intro). */
+  hold: false,
+  /** While held: the world has drawn itself once and can start without a pause. */
+  warm: false,
   /** performance.now() of a tap (phones) and where, in NDC, for its ripple; -1 when none. */
   tap: -1,
   tapAt: { x: 0, y: 0 },
